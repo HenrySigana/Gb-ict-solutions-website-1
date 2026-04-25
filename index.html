@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GB ICT Solutions – Fast, Reliable ICT Services in Nairobi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue-deep:#050e1f;--blue-navy:#0a1628;--blue-main:#0d47a1;
+  --blue-mid:#1565c0;--blue-bright:#1e88e5;--blue-light:#e3f2fd;
+  --accent:#ffd600;--green-wa:#25d366;--white:#ffffff;
+  --gray-soft:#f4f7fc;--gray-mid:#e8edf5;--gray-text:#4a5568;--black:#0a0e1a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(5,14,31,0.97);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:var(--white);cursor:pointer;letter-spacing:.01em;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.87rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);border-color:var(--accent);}
+.nav-cta{background:var(--green-wa);color:var(--white);padding:.5rem 1.2rem;border-radius:7px;font-weight:700;font-size:.84rem;text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:transform .15s,box-shadow .15s;white-space:nowrap;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,211,102,.4);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.3rem;}
+.hamburger span{display:block;width:25px;height:2px;background:var(--white);border-radius:2px;}
+.mob-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--blue-navy);padding:1.5rem 5%;z-index:998;flex-direction:column;gap:1rem;border-bottom:1px solid rgba(255,255,255,.06);}
+.mob-menu.open{display:flex;}
+.mob-menu a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.95rem;font-weight:500;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.06);}
+
+.page{display:none;padding-top:70px;min-height:100vh;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{min-height:calc(100vh - 70px);position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(5,14,31,.95) 0%,rgba(13,71,161,.5) 100%);
+}
+.hero-bg-img{position:absolute;inset:0;background:url('https://picsum.photos/seed/office2024/1600/900') center/cover no-repeat;z-index:-1;}
+.hero-content{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:5rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(30,136,229,.15);border:1px solid rgba(30,136,229,.4);color:#90caf9;font-size:.74rem;font-weight:700;padding:.4rem 1rem;border-radius:50px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.4rem;width:fit-content;}
+.hero-badge::before{content:'●';color:#4fc3f7;font-size:.5rem;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;line-height:1.1;color:var(--white);margin-bottom:1.2rem;}
+.hero h1 em{color:var(--accent);font-style:normal;display:block;}
+.hero-sub{color:rgba(255,255,255,.6);font-size:.97rem;line-height:1.75;margin-bottom:.9rem;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem;}
+.htag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.78);font-size:.79rem;padding:.32rem .8rem;border-radius:50px;}
+.hero-phone-label{color:rgba(255,255,255,.45);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;}
+.hero-phone{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);letter-spacing:.02em;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-wa{background:var(--green-wa);color:var(--white);padding:.88rem 1.8rem;border-radius:8px;font-weight:700;font-size:.93rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;box-shadow:0 4px 22px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s;}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.5);}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.25);padding:.88rem 1.8rem;border-radius:8px;font-weight:600;font-size:.93rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:border-color .2s,background .2s;}
+.btn-outline:hover{border-color:var(--accent);background:rgba(255,214,0,.07);}
+.hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;backdrop-filter:blur(10px);}
+.hero-card-img{border-radius:14px;overflow:hidden;height:190px;margin-bottom:1.5rem;}
+.hero-card-img img{width:100%;height:100%;object-fit:cover;}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.hstat{background:rgba(255,255,255,.07);border-radius:12px;padding:1.1rem;text-align:center;}
+.hstat-n{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent);display:block;}
+.hstat-l{color:rgba(255,255,255,.5);font-size:.73rem;}
+
+/* TICKER */
+.ticker{background:var(--accent);overflow:hidden;height:38px;display:flex;align-items:center;}
+.ticker-track{display:flex;gap:3rem;white-space:nowrap;animation:ticker 32s linear infinite;}
+.titem{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-deep);display:flex;align-items:center;gap:.5rem;}
+.titem::before{content:'◆';font-size:.55rem;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* COMMON */
+.container{max-width:1180px;margin:0 auto;padding:0 5%;}
+section{padding:5rem 0;}
+.slabel{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-bright);margin-bottom:.5rem;}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;line-height:1.2;color:var(--blue-deep);margin-bottom:.9rem;}
+.ssub{color:var(--gray-text);font-size:.95rem;line-height:1.75;max-width:580px;}
+.center{text-align:center;}.center .ssub{margin:0 auto;}
+
+/* SERVICE CARDS */
+.svc-section{background:var(--gray-soft);}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:3rem;}
+.svc-card{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid rgba(13,71,161,.07);transition:transform .25s,box-shadow .25s,border-color .25s;}
+.svc-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(13,71,161,.13);border-color:var(--blue-bright);}
+.svc-img{height:150px;overflow:hidden;position:relative;}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block;}
+.svc-card:hover .svc-img img{transform:scale(1.06);}
+.svc-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,14,31,.55));}
+.svc-icon{position:absolute;bottom:10px;left:14px;font-size:1.5rem;}
+.svc-body{padding:1.3rem 1.4rem;}
+.svc-body h3{font-family:'Syne',sans-serif;font-size:.94rem;font-weight:700;color:var(--blue-deep);margin-bottom:.4rem;}
+.svc-body p{color:var(--gray-text);font-size:.82rem;line-height:1.6;}
+
+/* ONLINE SERVICES */
+.online-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.online-img-wrap{border-radius:20px;overflow:hidden;height:430px;position:relative;box-shadow:0 20px 60px rgba(13,71,161,.2);}
+.online-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.online-badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(5,14,31,.92);backdrop-filter:blur(8px);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem;border:1px solid rgba(255,255,255,.1);}
+.online-badge .ico{font-size:1.6rem;}
+.online-badge h4{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.1rem;}
+.online-badge p{color:rgba(255,255,255,.5);font-size:.73rem;}
+.olist{display:flex;flex-direction:column;gap:.8rem;margin-top:1.8rem;}
+.oitem{display:flex;align-items:center;gap:1rem;padding:.95rem 1.1rem;background:var(--gray-soft);border-radius:10px;border-left:3px solid var(--blue-bright);transition:border-color .2s,background .2s;}
+.oitem:hover{border-color:var(--accent);background:var(--blue-light);}
+.oitem .ico{font-size:1.25rem;width:30px;text-align:center;}
+.oitem h4{font-size:.87rem;font-weight:700;color:var(--blue-deep);margin-bottom:.1rem;}
+.oitem p{font-size:.77rem;color:var(--gray-text);}
+
+/* GALLERY */
+.gallery-sec{background:var(--blue-deep);padding:5rem 0;}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem;}
+.gitem{border-radius:14px;overflow:hidden;position:relative;height:220px;}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.gitem:hover img{transform:scale(1.06);}
+.gitem.tall{grid-row:span 2;height:100%;}
+.goverlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,14,31,.72) 0%,transparent 55%);opacity:0;transition:opacity .3s;}
+.gitem:hover .goverlay{opacity:1;}
+.gcap{position:absolute;bottom:14px;left:14px;color:var(--white);font-size:.8rem;font-weight:600;opacity:0;transition:opacity .3s;}
+.gitem:hover .gcap{opacity:1;}
+
+/* SYSTEMS */
+.sys-sec{background:var(--gray-soft);}
+.sys-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:3.5rem;}
+.sys-intro-img{border-radius:20px;overflow:hidden;height:340px;box-shadow:0 16px 50px rgba(13,71,161,.18);}
+.sys-intro-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.sys-card{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid rgba(13,71,161,.08);transition:transform .25s,box-shadow .25s;}
+.sys-card:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(13,71,161,.14);}
+.sys-hdr{height:165px;position:relative;overflow:hidden;}
+.sys-hdr img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.sys-card:hover .sys-hdr img{transform:scale(1.05);}
+.sys-ov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem 1.2rem;background:linear-gradient(to top,rgba(5,14,31,.78) 0%,transparent 55%);}
+.sys-badge{background:var(--accent);color:var(--blue-deep);font-size:.67rem;font-weight:800;padding:.23rem .7rem;border-radius:50px;letter-spacing:.06em;text-transform:uppercase;}
+.sys-body{padding:1.4rem;}
+.sys-body h3{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;color:var(--blue-deep);margin-bottom:.4rem;}
+.sys-body p{color:var(--gray-text);font-size:.82rem;line-height:1.6;margin-bottom:1rem;}
+.sys-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.stag{background:var(--blue-light);color:var(--blue-main);font-size:.7rem;font-weight:600;padding:.2rem .65rem;border-radius:50px;}
+.sys-link{display:inline-flex;align-items:center;gap:.3rem;color:var(--blue-bright);font-size:.82rem;font-weight:700;text-decoration:none;transition:color .2s;}
+.sys-link:hover{color:var(--blue-main);}
+
+/* WHY */
+.why-sec{background:var(--blue-deep);position:relative;overflow:hidden;}
+.why-sec::before{content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(30,136,229,.1) 0%,transparent 70%);top:-250px;right:-250px;border-radius:50%;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem;}
+.why-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.8rem 1.4rem;text-align:center;transition:background .25s,border-color .25s;}
+.why-card:hover{background:rgba(255,255,255,.07);border-color:rgba(30,136,229,.4);}
+.why-ico{font-size:2.1rem;margin-bottom:.9rem;display:block;}
+.why-card h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;color:var(--white);margin-bottom:.5rem;}
+.why-card p{color:rgba(255,255,255,.5);font-size:.81rem;line-height:1.65;}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.tcard{background:var(--gray-soft);border-radius:16px;padding:1.8rem;border:1px solid rgba(13,71,161,.07);position:relative;}
+.tcard::before{content:'"';position:absolute;top:.8rem;right:1.4rem;font-size:4rem;font-family:Georgia,serif;color:var(--blue-light);line-height:1;}
+.stars{color:var(--accent);font-size:.88rem;margin-bottom:.8rem;}
+.ttext{color:var(--gray-text);font-size:.87rem;line-height:1.7;margin-bottom:1.2rem;}
+.tauthor{display:flex;align-items:center;gap:.8rem;}
+.tavatar{width:38px;height:38px;border-radius:50%;background:var(--blue-main);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;flex-shrink:0;}
+.tname{font-weight:700;color:var(--blue-deep);font-size:.84rem;}
+.trole{color:var(--gray-text);font-size:.74rem;}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--blue-main) 0%,var(--blue-deep) 100%);padding:5rem 0;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,.04);top:-200px;left:-150px;}
+.cta h2{font-family:'Syne',sans-serif;color:var(--white);font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:800;margin-bottom:.6rem;}
+.cta p{color:rgba(255,255,255,.65);font-size:.97rem;margin-bottom:1.2rem;}
+.cta-phone{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;color:var(--accent);display:block;margin-bottom:1.8rem;}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-cta1{background:var(--green-wa);color:var(--white);padding:.9rem 2rem;border-radius:8px;font-weight:700;font-size:.93rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;box-shadow:0 4px 22px rgba(37,211,102,.4);transition:transform .2s;}
+.btn-cta1:hover{transform:translateY(-2px);}
+.btn-cta2{background:rgba(255,255,255,.1);color:var(--white);border:1.5px solid rgba(255,255,255,.3);padding:.9rem 2rem;border-radius:8px;font-weight:600;font-size:.93rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s;}
+.btn-cta2:hover{background:rgba(255,255,255,.18);}
+
+/* PAGE HERO */
+.phero{background:var(--blue-deep);position:relative;overflow:hidden;padding:4.5rem 0 3rem;}
+.phero::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,14,31,.88) 0%,rgba(13,71,161,.4) 100%);}
+.phero-bg{position:absolute;inset:0;background-size:cover;background-position:center;}
+.phero .container{position:relative;z-index:2;}
+.phero h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,4.5vw,2.9rem);font-weight:800;color:var(--white);margin-bottom:.6rem;}
+.phero p{color:rgba(255,255,255,.6);}
+
+/* SERVICE LIST */
+.cat-block{margin-bottom:3.5rem;}
+.cat-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--blue-light);}
+.cat-ico{width:52px;height:52px;border-radius:12px;background:var(--blue-main);color:var(--white);font-size:1.4rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cat-hdr h2{font-family:'Syne',sans-serif;font-size:1.22rem;font-weight:700;color:var(--blue-deep);}
+.svc-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;}
+.sitem{background:var(--gray-soft);border-radius:10px;padding:1.2rem 1.3rem;border-left:3px solid var(--blue-bright);transition:border-color .2s,background .2s;}
+.sitem:hover{border-color:var(--accent);background:var(--blue-light);}
+.sitem h4{color:var(--blue-deep);font-size:.87rem;font-weight:700;margin-bottom:.3rem;}
+.sitem p{color:var(--gray-text);font-size:.79rem;line-height:1.55;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;padding:5rem 0;}
+.about-img-wrap{position:relative;}
+.about-img-main{border-radius:20px;overflow:hidden;height:440px;box-shadow:0 16px 50px rgba(13,71,161,.2);}
+.about-img-main img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-float{position:absolute;bottom:-20px;right:-20px;width:175px;border-radius:14px;overflow:hidden;border:4px solid var(--white);box-shadow:0 10px 28px rgba(0,0,0,.2);}
+.about-float img{width:100%;height:125px;object-fit:cover;display:block;}
+.about-text h2{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--blue-deep);margin-bottom:1rem;}
+.about-text p{color:var(--gray-text);line-height:1.8;font-size:.93rem;margin-bottom:1rem;}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.astat{background:var(--blue-deep);border-radius:14px;padding:1.5rem;text-align:center;}
+.astat-n{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--accent);display:block;margin-bottom:.3rem;}
+.astat-l{font-size:.76rem;color:rgba(255,255,255,.5);}
+.vals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;margin-top:2rem;}
+.vcard{background:var(--gray-soft);border-radius:12px;padding:1.4rem;border-top:3px solid var(--blue-bright);}
+.vcard h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--blue-deep);margin-bottom:.4rem;}
+.vcard p{color:var(--gray-text);font-size:.81rem;line-height:1.6;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;padding:5rem 0;align-items:start;}
+.contact-info h2{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;color:var(--blue-deep);margin-bottom:1.5rem;}
+.citem{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.7rem;}
+.cico{width:46px;height:46px;border-radius:12px;background:var(--blue-light);font-size:1.2rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ctxt h4{font-weight:700;color:var(--blue-deep);font-size:.87rem;margin-bottom:.2rem;}
+.ctxt p,.ctxt a{color:var(--gray-text);font-size:.89rem;text-decoration:none;line-height:1.6;}
+.ctxt a:hover{color:var(--blue-bright);}
+.wa-card{background:linear-gradient(135deg,#25d366,#128c7e);border-radius:16px;padding:1.8rem;text-align:center;color:var(--white);margin-top:1.5rem;}
+.wa-card h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.5rem;}
+.wa-card p{font-size:.83rem;opacity:.85;margin-bottom:1.1rem;}
+.wa-btn{background:var(--white);color:#25d366;padding:.7rem 1.7rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:.87rem;display:inline-flex;align-items:center;gap:.5rem;transition:transform .2s;}
+.wa-btn:hover{transform:scale(1.03);}
+.map-card{background:var(--gray-soft);border-radius:20px;overflow:hidden;border:1px solid var(--gray-mid);}
+.map-card img{width:100%;height:250px;object-fit:cover;display:block;}
+.map-info{padding:1.7rem;}
+.map-info h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;color:var(--blue-deep);margin-bottom:.5rem;}
+.map-info p{color:var(--gray-text);font-size:.84rem;line-height:1.6;margin-bottom:1.1rem;}
+.map-row{display:flex;gap:.8rem;flex-wrap:wrap;}
+.mbtn{background:var(--blue-main);color:var(--white);padding:.6rem 1.2rem;border-radius:7px;text-decoration:none;font-size:.81rem;font-weight:600;transition:background .2s;display:inline-flex;align-items:center;gap:.4rem;}
+.mbtn:hover{background:var(--blue-mid);}
+.mbtn.sec{background:var(--gray-mid);color:var(--blue-deep);}
+
+/* FOOTER */
+footer{background:var(--blue-deep);color:rgba(255,255,255,.55);padding:4rem 0 2rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;padding:0 5%;}
+.fb h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:.8rem;}
+.fb h3 span{color:var(--accent);}
+.fb p{font-size:.82rem;line-height:1.7;max-width:255px;margin-bottom:1rem;}
+.fcol h4{font-family:'Syne',sans-serif;font-size:.76rem;font-weight:700;color:var(--white);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.fcol ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.82rem;transition:color .2s;}
+.fcol ul li a:hover{color:var(--accent);}
+.footer-bot{border-top:1px solid rgba(255,255,255,.07);padding:1.5rem 5% 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.77rem;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:9999;width:62px;height:62px;border-radius:50%;background:var(--green-wa);color:var(--white);font-size:1.7rem;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,.5);animation:wap 2.5s infinite;}
+.wa-float:hover{transform:scale(1.1);animation:none;}
+@keyframes wap{0%,100%{box-shadow:0 4px 24px rgba(37,211,102,.5);}50%{box-shadow:0 4px 40px rgba(37,211,102,.75);}}
+.wa-tip{position:fixed;bottom:42px;right:100px;z-index:9999;background:var(--blue-navy);color:var(--white);font-size:.74rem;font-weight:600;padding:.4rem .9rem;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;}
+.wa-float:hover~.wa-tip{opacity:1;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-content{grid-template-columns:1fr;}.hero-card{display:none;}
+  .about-grid{grid-template-columns:1fr;}.about-img-wrap{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .online-grid{grid-template-columns:1fr;}
+  .sys-intro{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .gal-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .nav-links,.nav-cta{display:none;}.hamburger{display:flex;}
+  .footer-top{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .astats{grid-template-columns:1fr 1fr;}
+  .gal-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">GB <span>ICT</span> Solutions</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home');return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('services');return false;">Services</a></li>
+    <li><a href="#" onclick="showPage('systems');return false;">Our Systems</a></li>
+    <li><a href="#" onclick="showPage('about');return false;">About</a></li>
+    <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/254781275517" target="_blank" class="nav-cta">💬 0781 275 517</a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#" onclick="showPage('home');toggleMenu();return false;">🏠 Home</a>
+  <a href="#" onclick="showPage('services');toggleMenu();return false;">🛠️ Services</a>
+  <a href="#" onclick="showPage('systems');toggleMenu();return false;">💻 Our Systems</a>
+  <a href="#" onclick="showPage('about');toggleMenu();return false;">👤 About</a>
+  <a href="#" onclick="showPage('contact');toggleMenu();return false;">📞 Contact</a>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">Nairobi, Kenya · GB ICT Solutions</div>
+        <h1>Your Digital Hub for<br><em>Fast, Affordable ICT</em></h1>
+        <p class="hero-sub">From printing and government applications to custom business software — we bring technology within reach for every Nairobian.</p>
+        <div class="hero-tags">
+          <span class="htag">🖨️ Printing</span>
+          <span class="htag">🌐 eCitizen & KRA</span>
+          <span class="htag">📄 CV Writing</span>
+          <span class="htag">💻 Computer Repair</span>
+          <span class="htag">💳 M-Pesa Till 4009152</span>
+          <span class="htag">📱 Software Systems</span>
+        </div>
+        <div class="hero-phone-label">📞 Call or WhatsApp</div>
+        <div class="hero-phone">0781 275 517</div>
+        <div class="hero-btns">
+          <a href="https://wa.me/254781275517?text=Hello%20GB%20ICT%2C%20I%20need%20help%20with..." target="_blank" class="btn-wa">💬 Chat on WhatsApp</a>
+          <a href="#" onclick="showPage('services');return false;" class="btn-outline">Our Services →</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img">
+          <img src="https://picsum.photos/seed/ictoffice/600/300" alt="GB ICT Office"/>
+        </div>
+        <div class="hstats">
+          <div class="hstat"><span class="hstat-n">500+</span><span class="hstat-l">Customers Served</span></div>
+          <div class="hstat"><span class="hstat-n">15+</span><span class="hstat-l">Services Offered</span></div>
+          <div class="hstat"><span class="hstat-n">9+</span><span class="hstat-l">Systems Built</span></div>
+          <div class="hstat"><span class="hstat-n">Fast</span><span class="hstat-l">Same-Day Service</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="titem">Printing & Photocopy</span><span class="titem">KRA Tax Returns</span><span class="titem">eCitizen Services</span><span class="titem">HELB Applications</span><span class="titem">CV Writing</span><span class="titem">M-Pesa Agency — Till 4009152</span><span class="titem">Computer Repair</span><span class="titem">Custom Software Systems</span><span class="titem">Data Recovery</span><span class="titem">NHIF & NSSF</span><span class="titem">Graphics & Design</span><span class="titem">Computer Training</span>
+      <span class="titem">Printing & Photocopy</span><span class="titem">KRA Tax Returns</span><span class="titem">eCitizen Services</span><span class="titem">HELB Applications</span><span class="titem">CV Writing</span><span class="titem">M-Pesa Agency — Till 4009152</span><span class="titem">Computer Repair</span><span class="titem">Custom Software Systems</span><span class="titem">Data Recovery</span><span class="titem">NHIF & NSSF</span><span class="titem">Graphics & Design</span><span class="titem">Computer Training</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="svc-section">
+    <div class="container">
+      <div class="center">
+        <div class="slabel">What We Offer</div>
+        <h2 class="stitle">All Your ICT Needs Under One Roof</h2>
+        <p class="ssub">Professional, affordable services for students, job seekers, business owners, and everyone in Nairobi.</p>
+      </div>
+      <div class="svc-grid">
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/printing101/500/200" alt="Printing"/>
+            <div class="svc-overlay"></div><div class="svc-icon">🖨️</div>
+          </div>
+          <div class="svc-body"><h3>Printing & Photocopy</h3><p>B&W and colour printing, bulk orders, lamination, scanning to PDF.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/govportal/500/200" alt="Online Services"/>
+            <div class="svc-overlay"></div><div class="svc-icon">🌐</div>
+          </div>
+          <div class="svc-body"><h3>Online Government Services</h3><p>KRA, eCitizen, HELB, NHIF, NSSF, Huduma Namba and more.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/cvwriting/500/200" alt="CV Writing"/>
+            <div class="svc-overlay"></div><div class="svc-icon">📄</div>
+          </div>
+          <div class="svc-body"><h3>CV & Document Services</h3><p>Professional CV writing, cover letters, typing and document formatting.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/laptoprepair/500/200" alt="Computer Repair"/>
+            <div class="svc-overlay"></div><div class="svc-icon">💻</div>
+          </div>
+          <div class="svc-body"><h3>Computer Repair & Support</h3><p>Hardware repairs, virus removal, Windows installation, data recovery.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/mpesaagent/500/200" alt="M-Pesa"/>
+            <div class="svc-overlay"></div><div class="svc-icon">💳</div>
+          </div>
+          <div class="svc-body"><h3>M-Pesa Agency</h3><p>Deposits, withdrawals, bill payments. Till: <strong>4009152</strong>.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/graphicdesign/500/200" alt="Graphics"/>
+            <div class="svc-overlay"></div><div class="svc-icon">🎨</div>
+          </div>
+          <div class="svc-body"><h3>Graphics & Design</h3><p>Posters, business cards, ID cards, logos, and branded documents.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/computertraining/500/200" alt="Training"/>
+            <div class="svc-overlay"></div><div class="svc-icon">🎓</div>
+          </div>
+          <div class="svc-body"><h3>Computer Training</h3><p>Basic computer skills, MS Office, internet literacy, and typing tuition.</p></div>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/businesssoftware/500/200" alt="Software"/>
+            <div class="svc-overlay"></div><div class="svc-icon">📱</div>
+          </div>
+          <div class="svc-body"><h3>Custom Business Software</h3><p>We build and deploy management systems — sales, pharmacy, hotel & more.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ONLINE SERVICES HIGHLIGHT -->
+  <section>
+    <div class="container">
+      <div class="online-grid">
+        <div class="online-img-wrap">
+          <img src="https://picsum.photos/seed/kenyaonline/800/600" alt="Online Government Services"/>
+          <div class="online-badge">
+            <div class="ico">🌐</div>
+            <div><h4>Government Portals We Handle</h4><p>KRA · eCitizen · HELB · NHIF · NSSF · Huduma</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="slabel">Online Services Specialist</div>
+          <h2 class="stitle">We Handle Government Portals So You Don't Have To</h2>
+          <p class="ssub">Navigating KRA iTax, eCitizen, and HELB can be stressful. Our experienced staff handle it quickly, correctly, and at an affordable price.</p>
+          <div class="olist">
+            <div class="oitem"><div class="ico">🏛️</div><div><h4>KRA PIN & Tax Returns</h4><p>New PIN registration, nil returns, income tax, compliance certificates</p></div></div>
+            <div class="oitem"><div class="ico">🎓</div><div><h4>HELB Services</h4><p>Loan applications, deferments, clearance letters & repayment setup</p></div></div>
+            <div class="oitem"><div class="ico">🇰🇪</div><div><h4>eCitizen Portal</h4><p>Passport, Good Conduct, birth certificates, business name search</p></div></div>
+            <div class="oitem"><div class="ico">🏥</div><div><h4>NHIF & NSSF</h4><p>Registration, portal access, contribution history & compliance</p></div></div>
+            <div class="oitem"><div class="ico">💼</div><div><h4>Business Registration</h4><p>Single business permit, name registration, trading licenses</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS PREVIEW -->
+  <section class="sys-sec">
+    <div class="container">
+      <div class="center">
+        <div class="slabel">Software We've Built</div>
+        <h2 class="stitle">Custom Business Systems</h2>
+        <p class="ssub">We develop PWA business management systems for shops, pharmacies, hotels, and more — tailored for Kenyan businesses.</p>
+      </div>
+      <div class="sys-grid" style="margin-top:3rem;">
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/mpesasys/600/300" alt="M-Pesa Manager"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>M-Pesa Agency Manager</h3><p>Float tracking, transactions, AI anomaly detection, and daily reports for M-Pesa agents.</p><div class="sys-tags"><span class="stag">M-Pesa</span><span class="stag">AI</span><span class="stag">PWA</span></div><a href="https://henrysigana.github.io/MPESA-MANAGER/" target="_blank" class="sys-link">🔗 View Live →</a></div>
+        </div>
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/salestrack/600/300" alt="Sales Tracker"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>GB ICT Sales Tracker</h3><p>Sales, expenses, AI intelligence, PDF/Excel export, and Supabase real-time sync.</p><div class="sys-tags"><span class="stag">Sales</span><span class="stag">AI Analytics</span><span class="stag">PWA</span></div><a href="https://henrysigana.github.io/GB-ICT-SOLUTIONS-REPORT-APP-NEW" target="_blank" class="sys-link">🔗 View Live →</a></div>
+        </div>
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/construction22/600/300" alt="SiteForge"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>SiteForge — Construction PWA</h3><p>Project budgets, M-Pesa payments, labour, materials, and A4 print-ready reports.</p><div class="sys-tags"><span class="stag">Construction</span><span class="stag">M-Pesa</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('systems');return false;" class="sys-link">🔗 See All Systems →</a></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="#" onclick="showPage('systems');return false;" class="btn-cta1" style="display:inline-flex;">View All 9 Systems →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-sec">
+    <div class="container">
+      <div class="center">
+        <div class="slabel" style="color:#90caf9;">Gallery</div>
+        <h2 class="stitle" style="color:var(--white);">Our Work in Action</h2>
+        <p class="ssub" style="color:rgba(255,255,255,.5);">A glimpse of the services, systems, and daily work at GB ICT Solutions.</p>
+      </div>
+      <div class="gal-grid" style="grid-template-rows:220px 220px;">
+        <div class="gitem tall">
+          <img src="https://picsum.photos/seed/ictcenter/400/600" alt="ICT Centre"/>
+          <div class="goverlay"></div><div class="gcap">Our ICT Centre</div>
+        </div>
+        <div class="gitem">
+          <img src="https://picsum.photos/seed/printshop/500/300" alt="Printing"/>
+          <div class="goverlay"></div><div class="gcap">Printing Services</div>
+        </div>
+        <div class="gitem">
+          <img src="https://picsum.photos/seed/dashboardapp/500/300" alt="Software"/>
+          <div class="goverlay"></div><div class="gcap">Business Software Systems</div>
+        </div>
+        <div class="gitem">
+          <img src="https://picsum.photos/seed/mobilemoney/500/300" alt="M-Pesa"/>
+          <div class="goverlay"></div><div class="gcap">M-Pesa Agency</div>
+        </div>
+        <div class="gitem">
+          <img src="https://picsum.photos/seed/digitalservices/500/300" alt="Online Services"/>
+          <div class="goverlay"></div><div class="gcap">Government Online Services</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-sec">
+    <div class="container">
+      <div class="center">
+        <div class="slabel" style="color:#90caf9;">Why GB ICT</div>
+        <h2 class="stitle" style="color:var(--white);">Why Nairobi Trusts Us</h2>
+        <p class="ssub" style="color:rgba(255,255,255,.5);">We've built our reputation on doing simple things exceptionally well.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><span class="why-ico">⚡</span><h3>Lightning Fast</h3><p>Most services done while you wait. Same-day delivery on all document work.</p></div>
+        <div class="why-card"><span class="why-ico">💰</span><h3>Unbeatable Value</h3><p>Transparent fair pricing, no hidden charges, great value every time.</p></div>
+        <div class="why-card"><span class="why-ico">🔒</span><h3>Secure & Confidential</h3><p>Your documents and data are handled with complete care and discretion.</p></div>
+        <div class="why-card"><span class="why-ico">🤝</span><h3>Trusted by Hundreds</h3><p>Hundreds of satisfied clients — students, professionals, and businesses.</p></div>
+        <div class="why-card"><span class="why-ico">🎯</span><h3>Get It Right First Time</h3><p>Experienced staff who know exactly what each portal and service requires.</p></div>
+        <div class="why-card"><span class="why-ico">📱</span><h3>Always Reachable</h3><p>Call or WhatsApp anytime. We respond fast, 7 days a week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="container">
+      <div class="center">
+        <div class="slabel">Reviews</div>
+        <h2 class="stitle">What Our Customers Say</h2>
+        <p class="ssub">Real words from real people we've helped across Nairobi.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">GB ICT helped me file my KRA returns in minutes. The staff knew exactly what to do and were very patient. I'll always come back!</p><div class="tauthor"><div class="tavatar">G</div><div><div class="tname">Grace W.</div><div class="trole">Business Owner, Nairobi</div></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">Got my CV done professionally in under an hour. Clean, modern design. I got called for an interview the same week I used it!</p><div class="tauthor"><div class="tavatar">J</div><div><div class="tname">James M.</div><div class="trole">Job Seeker</div></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">My laptop had a terrible virus. They fixed it completely and installed new software. Very affordable and very fast service!</p><div class="tauthor"><div class="tavatar">E</div><div><div class="tname">Esther K.</div><div class="trole">Student, UoN</div></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">They built a complete sales management system for my shop. Tracks everything — sales, expenses, M-Pesa. Absolutely game-changing!</p><div class="tauthor"><div class="tavatar">P</div><div><div class="tname">Peter O.</div><div class="trole">Retail Shop Owner</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="container">
+      <h2>Need Quick ICT Help?</h2>
+      <p>We are just a call or WhatsApp message away. Walk in or contact us now!</p>
+      <span class="cta-phone">📞 0781 275 517</span>
+      <div class="cta-row">
+        <a href="https://wa.me/254781275517?text=Hello%20GB%20ICT%2C%20I%20need%20help%20with..." target="_blank" class="btn-cta1">💬 WhatsApp Us</a>
+        <a href="tel:+254781275517" class="btn-cta2">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /HOME -->
+
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<div id="page-services" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://picsum.photos/seed/servicespage/1400/600');"></div>
+    <div class="container">
+      <div class="slabel" style="color:#90caf9;">Full Service List</div>
+      <h1>Everything We Can Do For You</h1>
+      <p>Professional ICT services for individuals, students, and businesses in Nairobi.</p>
+    </div>
+  </div>
+  <section><div class="container">
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">🖨️</div><h2>Printing & Document Services</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>Black & White Printing</h4><p>Clear B&W prints for documents, forms, and assignments at low cost.</p></div>
+        <div class="sitem"><h4>Colour Printing</h4><p>Vibrant colour prints for certificates, photos, and presentations.</p></div>
+        <div class="sitem"><h4>Bulk Printing</h4><p>Large volume orders welcome with discounted bulk rates.</p></div>
+        <div class="sitem"><h4>Photocopy</h4><p>Quick photocopying of IDs, certificates, and forms.</p></div>
+        <div class="sitem"><h4>Scanning to PDF/JPG</h4><p>Scan documents to digital format, via email or USB.</p></div>
+        <div class="sitem"><h4>Lamination</h4><p>A4 and A5 lamination for certificates, ID cards, and notices.</p></div>
+        <div class="sitem"><h4>Binding</h4><p>Spiral and soft binding for reports, theses, and documents.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">🌐</div><h2>Online Government Services</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>KRA PIN Registration</h4><p>New iTax PIN for individuals and businesses — done in minutes.</p></div>
+        <div class="sitem"><h4>KRA Tax Returns</h4><p>Nil returns, annual income tax, compliance certificates.</p></div>
+        <div class="sitem"><h4>KRA PIN Retrieval</h4><p>Recover forgotten PINs and restore iTax account access.</p></div>
+        <div class="sitem"><h4>HELB Applications</h4><p>Student loan applications, deferments, and clearance letters.</p></div>
+        <div class="sitem"><h4>eCitizen Services</h4><p>Passport, Good Conduct, birth certificates, driving license.</p></div>
+        <div class="sitem"><h4>NHIF Registration</h4><p>New member registration, portal access, contribution history.</p></div>
+        <div class="sitem"><h4>NSSF Registration</h4><p>New accounts, compliance updates, statement access.</p></div>
+        <div class="sitem"><h4>Huduma Namba</h4><p>Registration and inquiry for Huduma ID services.</p></div>
+        <div class="sitem"><h4>Business Registration</h4><p>Single business permit, name registration, trading licenses.</p></div>
+        <div class="sitem"><h4>TSC / PSC Applications</h4><p>Teacher and public service job applications and portals.</p></div>
+        <div class="sitem"><h4>Job Portal Applications</h4><p>BrighterMonday, Fuzu, LinkedIn account setup & applications.</p></div>
+        <div class="sitem"><h4>University Applications</h4><p>KUCCPS and direct university application assistance.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">📄</div><h2>CV, Typing & Document Writing</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>Professional CV Writing</h4><p>ATS-friendly CVs tailored to your job and sector.</p></div>
+        <div class="sitem"><h4>Cover Letters</h4><p>Compelling, personalised cover letters for job applications.</p></div>
+        <div class="sitem"><h4>General Typing</h4><p>Fast, accurate typing of any document at competitive rates.</p></div>
+        <div class="sitem"><h4>Document Formatting</h4><p>Word, Excel, PDF formatting for reports and assignments.</p></div>
+        <div class="sitem"><h4>Business Letters & Memos</h4><p>Professional correspondence formatted to standard.</p></div>
+        <div class="sitem"><h4>Business Proposals</h4><p>Well-structured proposals formatted professionally.</p></div>
+        <div class="sitem"><h4>Academic Assignments</h4><p>Typing and formatting of university assignments and reports.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">💻</div><h2>Computer Repair & Technical Support</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>Laptop & Desktop Repair</h4><p>Hardware and software diagnosis, screen, battery, keyboard fixes.</p></div>
+        <div class="sitem"><h4>Virus & Malware Removal</h4><p>Full system scan, complete removal, and security setup.</p></div>
+        <div class="sitem"><h4>Windows Installation</h4><p>Fresh Windows 10/11 install, all drivers, and full setup.</p></div>
+        <div class="sitem"><h4>Software Installation</h4><p>MS Office, antivirus, drivers, and productivity software.</p></div>
+        <div class="sitem"><h4>Data Recovery</h4><p>Recover deleted or corrupted files from hard drives and USBs.</p></div>
+        <div class="sitem"><h4>Hardware Upgrades</h4><p>RAM upgrades, SSD installation, and performance improvements.</p></div>
+        <div class="sitem"><h4>Email & Internet Help</h4><p>Gmail/Outlook setup, password recovery, and access help.</p></div>
+        <div class="sitem"><h4>Networking & WiFi</h4><p>Router setup, network troubleshooting, and WiFi configuration.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">🎨</div><h2>Graphics, Design & Branding</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>Poster & Flyer Design</h4><p>Eye-catching designs for events, businesses, and promotions.</p></div>
+        <div class="sitem"><h4>Business Card Design</h4><p>Professional business card design and printing.</p></div>
+        <div class="sitem"><h4>ID Card Design</h4><p>Staff ID, member cards, and school ID design and printing.</p></div>
+        <div class="sitem"><h4>Logo Design</h4><p>Clean, simple logo design for new businesses and brands.</p></div>
+        <div class="sitem"><h4>Letterhead & Branded Docs</h4><p>Invoices, receipts, and letters with your company branding.</p></div>
+        <div class="sitem"><h4>Banner & Signage Design</h4><p>Pull-up banners, signage, and large-format design files.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">🎓</div><h2>Computer Training</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>Basic Computer Skills</h4><p>Keyboard, mouse, file management, and fundamentals.</p></div>
+        <div class="sitem"><h4>MS Office Training</h4><p>Word, Excel, PowerPoint — individual or group sessions.</p></div>
+        <div class="sitem"><h4>Internet & Email</h4><p>Browsing, email management, online safety, and social media.</p></div>
+        <div class="sitem"><h4>Typing Tuition</h4><p>Touch typing skills and speed improvement for all levels.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">💳</div><h2>M-Pesa Agency</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>M-Pesa Deposits</h4><p>Fast cash-to-M-Pesa. Till Number: <strong>4009152</strong></p></div>
+        <div class="sitem"><h4>M-Pesa Withdrawals</h4><p>Quick M-Pesa to cash. Always well-floated and reliable.</p></div>
+        <div class="sitem"><h4>Bill Payments</h4><p>KPLC, Nairobi Water, DStv, GOtv, and utility payments.</p></div>
+        <div class="sitem"><h4>Airtime Purchase</h4><p>All networks: Safaricom, Airtel, Telkom at standard rates.</p></div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-hdr"><div class="cat-ico">📱</div><h2>Custom Software Development</h2></div>
+      <div class="svc-items">
+        <div class="sitem"><h4>Business Management Systems</h4><p>Sales trackers, inventory, and expense management for SMEs.</p></div>
+        <div class="sitem"><h4>M-Pesa Integration</h4><p>Lipa Na M-Pesa STK Push for businesses and online stores.</p></div>
+        <div class="sitem"><h4>PWA Web Applications</h4><p>Installable, offline-capable apps for any device.</p></div>
+        <div class="sitem"><h4>Deployment & Hosting</h4><p>GitHub Pages hosting, Supabase database setup, and maintenance.</p></div>
+      </div>
+    </div>
+
+  </div></section>
+  <div class="cta"><div class="container">
+    <h2>Don't See What You Need?</h2><p>Contact us — if it's ICT-related, we can most likely help.</p>
+    <span class="cta-phone">📞 0781 275 517</span>
+    <div class="cta-row"><a href="https://wa.me/254781275517" target="_blank" class="btn-cta1">💬 WhatsApp Us Now</a></div>
+  </div></div>
+</div><!-- /SERVICES -->
+
+
+<!-- ═══════════ SYSTEMS ═══════════ -->
+<div id="page-systems" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://picsum.photos/seed/techsystems/1400/600');"></div>
+    <div class="container">
+      <div class="slabel" style="color:#90caf9;">Software Portfolio</div>
+      <h1>Business Systems We've Built</h1>
+      <p>Custom PWA management systems designed for Kenyan businesses — affordable and deployable anywhere.</p>
+    </div>
+  </div>
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="sys-intro">
+        <div>
+          <div class="slabel">Why Our Systems?</div>
+          <h2 class="stitle">Affordable Software Built for Kenya</h2>
+          <p style="color:var(--gray-text);line-height:1.8;font-size:.94rem;margin-bottom:1rem;">We build progressive web apps (PWAs) that work on any phone or laptop with no installation needed. All systems include real-time Supabase sync, M-Pesa integration, and are instantly deployable.</p>
+          <p style="color:var(--gray-text);line-height:1.8;font-size:.94rem;margin-bottom:1.5rem;">Whether you run a pharmacy, hotel, construction company, or retail shop — we have a ready system or we'll build one to your exact needs at a fraction of the cost of generic software.</p>
+          <a href="https://wa.me/254781275517?text=Hi%2C%20I%27m%20interested%20in%20a%20business%20system" target="_blank" class="btn-wa">💬 Order a System</a>
+        </div>
+        <div class="sys-intro-img"><img src="https://picsum.photos/seed/softwaredash/800/400" alt="Software dashboard"/></div>
+      </div>
+      <div class="sys-grid">
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/mpesaapp/600/300" alt="M-Pesa Manager"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>M-Pesa Agency Manager</h3><p>Complete float and transaction tracking. AI anomaly detection, daily summaries, multi-provider AI intelligence, and agent performance reports.</p><div class="sys-tags"><span class="stag">M-Pesa</span><span class="stag">Supabase</span><span class="stag">AI Intelligence</span><span class="stag">PWA</span></div><a href="https://henrysigana.github.io/MPESA-MANAGER/" target="_blank" class="sys-link">🔗 View Live System →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/salesapp/600/300" alt="Sales Tracker"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>GB ICT Sales Tracker</h3><p>Sales and expense management with AI Sales Intelligence (Groq/Gemini), PDF/Excel export, voice input, and real-time Supabase sync.</p><div class="sys-tags"><span class="stag">Sales</span><span class="stag">AI Analytics</span><span class="stag">Supabase</span><span class="stag">PWA</span></div><a href="https://henrysigana.github.io/GB-ICT-SOLUTIONS-REPORT-APP-NEW" target="_blank" class="sys-link">🔗 View Live System →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/siteforge/600/300" alt="SiteForge"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>SiteForge — Construction Manager</h3><p>Project budgets, M-Pesa payment records, labour, materials management, and A4 formatted print-ready reports and statements.</p><div class="sys-tags"><span class="stag">Construction</span><span class="stag">M-Pesa</span><span class="stag">Print Reports</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('contact');return false;" class="sys-link">🔗 Request Demo →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/pharmacare/600/300" alt="PharmaCare Pro"/><div class="sys-ov"><span class="sys-badge">Available</span></div></div>
+          <div class="sys-body"><h3>PharmaCare Pro — Pharmacy System</h3><p>Full pharmacy management: stock tracking, NHIF billing, patient records, M-Pesa integration, and Kenyan medicine database preloaded.</p><div class="sys-tags"><span class="stag">Pharmacy</span><span class="stag">NHIF</span><span class="stag">Inventory</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('contact');return false;" class="sys-link">🔗 Request Demo →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/hotelbar/600/300" alt="Hotel System"/><div class="sys-ov"><span class="sys-badge">Available</span></div></div>
+          <div class="sys-body"><h3>Hotel Bar & Restaurant Manager</h3><p>Complete POS for hotels and restaurants: room bookings, bar stock, order management, billing, and daily financial reports.</p><div class="sys-tags"><span class="stag">Hotel</span><span class="stag">POS</span><span class="stag">Stock</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('contact');return false;" class="sys-link">🔗 Request Demo →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/autoparts/600/300" alt="AutoParts Pro"/><div class="sys-ov"><span class="sys-badge">Available</span></div></div>
+          <div class="sys-body"><h3>AutoParts Pro — Spare Parts Shop</h3><p>Spare parts inventory and sales with Nairobi supplier data preloaded. Vehicle tracking, barcode scanning, and mkopo/credit management.</p><div class="sys-tags"><span class="stag">Auto Parts</span><span class="stag">Inventory</span><span class="stag">Barcode</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('contact');return false;" class="sys-link">🔗 Request Demo →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/nyumbahub/600/300" alt="NyumbaHub"/><div class="sys-ov"><span class="sys-badge">Available</span></div></div>
+          <div class="sys-body"><h3>NyumbaHub — Property Rental System</h3><p>Property listing marketplace with photo uploads via Supabase Storage, tenant management, payment tracking, and Jiji-style browsing.</p><div class="sys-tags"><span class="stag">Real Estate</span><span class="stag">Rentals</span><span class="stag">Supabase Storage</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('contact');return false;" class="sys-link">🔗 Request Demo →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/shopmanager/600/300" alt="GB Shop Manager"/><div class="sys-ov"><span class="sys-badge">Live</span></div></div>
+          <div class="sys-body"><h3>GB Shop Manager — Retail System</h3><p>Multi-user retail management: barcode scanning, mkopo/debt tracking, supplier management, profit charts, and low-stock alerts.</p><div class="sys-tags"><span class="stag">Retail</span><span class="stag">Inventory</span><span class="stag">Mkopo</span><span class="stag">PWA</span></div><a href="https://henrysigana.github.io/gb-shop-manager" target="_blank" class="sys-link">🔗 View Live System →</a></div>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-hdr"><img src="https://picsum.photos/seed/medicore/600/300" alt="MediCore"/><div class="sys-ov"><span class="sys-badge">Available</span></div></div>
+          <div class="sys-body"><h3>MediCore — Hospital Management</h3><p>Patient records, outpatient management, billing, pharmacy integration, and clinical reporting for small and medium hospitals.</p><div class="sys-tags"><span class="stag">Hospital</span><span class="stag">Patients</span><span class="stag">Billing</span><span class="stag">PWA</span></div><a href="#" onclick="showPage('contact');return false;" class="sys-link">🔗 Request Demo →</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <div class="cta"><div class="container">
+    <h2>Need a Custom System for Your Business?</h2>
+    <p>Tell us your business needs and we'll build it — affordable, fast, built for Kenya.</p>
+    <span class="cta-phone">📞 0781 275 517</span>
+    <div class="cta-row">
+      <a href="https://wa.me/254781275517?text=Hi%2C%20I%20want%20a%20custom%20business%20system" target="_blank" class="btn-cta1">💬 Discuss Your System</a>
+      <a href="#" onclick="showPage('contact');return false;" class="btn-cta2">Get a Quote</a>
+    </div>
+  </div></div>
+</div><!-- /SYSTEMS -->
+
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="page-about" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://picsum.photos/seed/aboutpage/1400/600');"></div>
+    <div class="container">
+      <div class="slabel" style="color:#90caf9;">Our Story</div>
+      <h1>About GB ICT Solutions</h1>
+      <p>Your reliable digital partner in Nairobi, Kenya</p>
+    </div>
+  </div>
+  <section><div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-main"><img src="https://picsum.photos/seed/ictoffice2/600/500" alt="GB ICT Office"/></div>
+        <div class="about-float"><img src="https://picsum.photos/seed/computertask/300/200" alt="ICT Work"/></div>
+      </div>
+      <div class="about-text">
+        <div class="slabel">Who We Are</div>
+        <h2>Making Digital Services Accessible to Every Nairobian</h2>
+        <p>GB ICT Solutions is a trusted ICT service provider and cyber café in Nairobi, Kenya. We offer fast, affordable digital services including printing, online government applications, computer support, and custom business software.</p>
+        <p>We understand the frustrations of navigating KRA, eCitizen, and HELB portals. That's why we're here — to make these tasks simple, fast, and affordable for everyone.</p>
+        <p>Beyond everyday ICT services, we're also software developers. We build custom business management systems for shops, pharmacies, hotels, construction firms, and more — giving Kenyan businesses the tools they need to grow.</p>
+        <p>We also operate as a licensed M-Pesa agent — <strong>Till: 4009152</strong> — providing convenient mobile money services alongside all our digital offerings.</p>
+        <div class="astats">
+          <div class="astat"><span class="astat-n">500+</span><span class="astat-l">Happy Customers</span></div>
+          <div class="astat"><span class="astat-n">15+</span><span class="astat-l">Services Offered</span></div>
+          <div class="astat"><span class="astat-n">9+</span><span class="astat-l">Systems Built</span></div>
+          <div class="astat"><span class="astat-n">Fast</span><span class="astat-l">Same-Day Service</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <section style="padding-top:0;"><div class="container">
+    <div class="slabel">Our Values</div>
+    <h2 class="stitle">What Drives Us Every Day</h2>
+    <div class="vals-grid">
+      <div class="vcard"><h4>⚡ Speed</h4><p>Your time matters. We work quickly without cutting corners on quality.</p></div>
+      <div class="vcard"><h4>💰 Affordability</h4><p>Transparent, fair pricing with no hidden fees — value for every shilling.</p></div>
+      <div class="vcard"><h4>🔒 Integrity</h4><p>Your documents and data handled with complete care and confidentiality.</p></div>
+      <div class="vcard"><h4>🎯 Excellence</h4><p>We take pride in getting things right the first time, every time.</p></div>
+      <div class="vcard"><h4>🇰🇪 Local Focus</h4><p>Built for Kenya — we understand local systems, portals, and business needs.</p></div>
+      <div class="vcard"><h4>🤝 Community</h4><p>We grow when our clients grow. We invest in the people we serve.</p></div>
+    </div>
+  </div></section>
+</div><!-- /ABOUT -->
+
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="page-contact" class="page">
+  <div class="phero">
+    <div class="phero-bg" style="background-image:url('https://picsum.photos/seed/contactpage/1400/600');"></div>
+    <div class="container">
+      <div class="slabel" style="color:#90caf9;">Reach Us</div>
+      <h1>Contact GB ICT Solutions</h1>
+      <p>Walk in, call us, or WhatsApp anytime — we're always ready to help.</p>
+    </div>
+  </div>
+  <section><div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <div class="citem"><div class="cico">📞</div><div class="ctxt"><h4>Phone & WhatsApp</h4><a href="tel:+254781275517">0781 275 517</a><br><a href="tel:+254703870468">0703 870 468</a></div></div>
+        <div class="citem"><div class="cico">📧</div><div class="ctxt"><h4>Email</h4><a href="mailto:henrysigana@gmail.com">henrysigana@gmail.com</a></div></div>
+        <div class="citem"><div class="cico">📍</div><div class="ctxt"><h4>Location</h4><p>Nairobi, Kenya<br>WhatsApp us for exact directions to our shop</p></div></div>
+        <div class="citem"><div class="cico">💳</div><div class="ctxt"><h4>M-Pesa Till Number</h4><p style="font-size:1.1rem;font-weight:800;color:var(--blue-deep);">4009152</p><p>GB ICT Solutions</p></div></div>
+        <div class="citem"><div class="cico">🕐</div><div class="ctxt"><h4>Working Hours</h4><p>Mon – Sat: 8:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM</p></div></div>
+        <div class="wa-card">
+          <h3>💬 Chat on WhatsApp</h3>
+          <p>Quickest way to reach us. Message us and we respond promptly, 7 days a week.</p>
+          <a href="https://wa.me/254781275517?text=Hello%20GB%20ICT%20Solutions%2C%20I%20need%20help%20with..." target="_blank" class="wa-btn">💬 Open WhatsApp Chat</a>
+        </div>
+      </div>
+      <div>
+        <div class="map-card">
+          <img src="https://picsum.photos/seed/nairobi2024/800/350" alt="Nairobi Kenya"/>
+          <div class="map-info">
+            <h3>📍 GB ICT Solutions — Nairobi, Kenya</h3>
+            <p>We serve walk-in customers and also take orders via WhatsApp. Contact us for precise directions to our shop location in Nairobi.</p>
+            <div class="map-row">
+              <a href="https://wa.me/254781275517?text=Hi%2C%20I%20need%20directions%20to%20your%20shop" target="_blank" class="mbtn">📍 Get Directions via WhatsApp</a>
+              <a href="tel:+254781275517" class="mbtn sec">📞 Call Us</a>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;background:var(--gray-soft);border-radius:16px;padding:1.7rem;">
+          <h3 style="font-family:'Syne',sans-serif;font-size:.97rem;font-weight:700;color:var(--blue-deep);margin-bottom:.5rem;">💻 Interested in a Custom Business System?</h3>
+          <p style="color:var(--gray-text);font-size:.83rem;line-height:1.6;margin-bottom:1rem;">Tell us about your business and we'll advise which system fits best — or build one to your exact needs at an affordable price.</p>
+          <a href="https://wa.me/254781275517?text=Hi%2C%20I%27m%20interested%20in%20a%20custom%20business%20system" target="_blank" class="mbtn" style="display:inline-flex;">💬 Discuss Your Project</a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div><!-- /CONTACT -->
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="fb">
+      <h3>GB <span>ICT</span> Solutions</h3>
+      <p>Your trusted cyber café, ICT services centre, and software development partner in Nairobi, Kenya.</p>
+      <p style="font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--accent);">📞 0781 275 517</p>
+      <p style="font-size:.8rem;margin-top:.4rem;">M-Pesa Till: <strong style="color:var(--accent);">4009152</strong></p>
+    </div>
+    <div class="fcol">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+        <li><a href="#" onclick="showPage('services');return false;">Services</a></li>
+        <li><a href="#" onclick="showPage('systems');return false;">Our Systems</a></li>
+        <li><a href="#" onclick="showPage('about');return false;">About Us</a></li>
+        <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('services');return false;">Printing</a></li>
+        <li><a href="#" onclick="showPage('services');return false;">KRA & eCitizen</a></li>
+        <li><a href="#" onclick="showPage('services');return false;">CV Writing</a></li>
+        <li><a href="#" onclick="showPage('services');return false;">Computer Repair</a></li>
+        <li><a href="#" onclick="showPage('services');return false;">Graphics & Design</a></li>
+        <li><a href="#" onclick="showPage('services');return false;">M-Pesa Agency</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Our Systems</h4>
+      <ul>
+        <li><a href="https://henrysigana.github.io/MPESA-MANAGER/" target="_blank">M-Pesa Manager</a></li>
+        <li><a href="https://henrysigana.github.io/GB-ICT-SOLUTIONS-REPORT-APP-NEW" target="_blank">Sales Tracker</a></li>
+        <li><a href="https://henrysigana.github.io/gb-shop-manager" target="_blank">GB Shop Manager</a></li>
+        <li><a href="#" onclick="showPage('systems');return false;">SiteForge</a></li>
+        <li><a href="#" onclick="showPage('systems');return false;">PharmaCare Pro</a></li>
+        <li><a href="#" onclick="showPage('systems');return false;">View All →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 GB ICT Solutions, Nairobi Kenya. All rights reserved.</span>
+    <span>Built with ❤️ by GB ICT Solutions</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/254781275517?text=Hello%20GB%20ICT%20Solutions%2C%20I%20need%20help%20with..." target="_blank" class="wa-float">💬</a>
+<div class="wa-tip">Chat on WhatsApp</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>
